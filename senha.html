@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova senha · Folheia</title>
+<meta name="description" content="Folheia: leia seus PDFs e EPUBs, acompanhe o progresso e as horas de leitura, destaque trechos e converse com outros leitores.">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/icone-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icone-180.png" alt="">Folheia</a>
+  <nav><a href="/#recursos">Recursos</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></nav>
+</header>
+<main>
+<section class="panel">
+  <div data-state="loading"><div class="icon">⏳</div><h1>Abrindo…</h1></div>
+  <div data-state="form" class="hidden"><div class="icon">🔑</div><h1>Crie uma senha nova</h1>
+    <form id="pwForm" novalidate>
+      <label>Senha nova<input name="pw" type="password" autocomplete="new-password" required></label>
+      <ul class="rules"><li>8 caracteres ou mais</li><li>1 letra maiúscula</li><li>1 letra minúscula</li><li>2 números</li><li>1 caractere especial</li></ul>
+      <label>Repita a senha<input name="pw2" type="password" autocomplete="new-password" required></label>
+      <p class="error" id="formErr"></p>
+      <button class="btn" type="submit" style="width:100%">Salvar senha</button>
+    </form></div>
+  <div data-state="ok" class="hidden"><div class="icon">✅</div><h1>Senha alterada!</h1>
+    <p>Volte ao Folheia e entre com a senha nova.</p></div>
+  <div data-state="error" class="hidden"><div class="icon">⚠️</div><h1>Link inválido</h1><p id="errMsg"></p></div>
+</section>
+</main>
+<footer>
+  <span>© 2026 Folheia</span>
+  <nav><a href="/privacidade.html">Política de Privacidade</a><a href="/termos.html">Termos de Uso</a><a href="/excluir-conta.html">Excluir conta</a><a href="mailto:contato@folheiaapp.com.br">Contato</a></nav>
+</footer>
+<script src="/assets/auth.js"></script><script>Folheia.passwordPage()</script>
+</body>
+</html>

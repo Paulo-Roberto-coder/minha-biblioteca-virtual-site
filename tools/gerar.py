@@ -1,0 +1,220 @@
+# Gera as páginas do site do Folheia (cabeçalho e rodapé iguais em todas).
+# Uso: python3 tools/gerar.py
+import pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CONTATO = 'contato@folheiaapp.com.br'
+ATUALIZADO = '1º de dezembro de 2026'
+
+def page(title, body, desc='Folheia: leia seus PDFs e EPUBs, acompanhe o progresso e as horas de leitura, destaque trechos e converse com outros leitores.', scripts=''):
+    return f'''<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/icone-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/icone-180.png" alt="">Folheia</a>
+  <nav><a href="/#recursos">Recursos</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></nav>
+</header>
+<main>
+{body}
+</main>
+<footer>
+  <span>© 2026 Folheia</span>
+  <nav><a href="/privacidade.html">Política de Privacidade</a><a href="/termos.html">Termos de Uso</a><a href="/excluir-conta.html">Excluir conta</a><a href="mailto:{CONTATO}">Contato</a></nav>
+</footer>
+{scripts}
+</body>
+</html>
+'''
+
+INDEX = '''<section class="hero">
+  <span class="eyebrow">Sua biblioteca pessoal</span>
+  <h1>Folheia</h1>
+  <p>Leia seus PDFs, EPUBs e livros escaneados num só lugar, acompanhe seu progresso e suas horas de leitura, e troque ideias com outros leitores.</p>
+  <div class="shelf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+<section class="features" id="recursos">
+  <div class="card"><strong>📚 Sua estante</strong><span>Seus livros ficam no seu aparelho, com capas, categorias automáticas e uma estante bonita para navegar.</span></div>
+  <div class="card"><strong>📖 Leitor confortável</strong><span>Role ou folheie página por página, com modo escuro, zoom e letra ajustável.</span></div>
+  <div class="card"><strong>⏱️ Progresso e horas</strong><span>Volte sempre de onde parou e veja quanto tempo você leu por dia e por livro.</span></div>
+  <div class="card"><strong>🖍️ Destaques</strong><span>Marque trechos em quatro cores, inclusive em livros escaneados.</span></div>
+  <div class="card"><strong>🔄 PC e celular juntos</strong><span>No Premium, progresso, horas e destaques sincronizam entre os aparelhos. Os arquivos dos livros nunca saem dos seus aparelhos.</span></div>
+  <div class="card"><strong>💬 Comunidade</strong><span>Siga leitores, compartilhe trechos, resumos e análises, e converse com seus amigos.</span></div>
+</section>
+<section class="cta">
+  <p class="muted">Em breve na Microsoft Store e no Google Play.</p>
+</section>'''
+
+PRIVACIDADE = f'''<article class="doc">
+<h1>Política de Privacidade</h1>
+<p class="updated">Atualizada em {ATUALIZADO}</p>
+<p>Esta política explica quais dados o <strong>Folheia</strong> (o "app") usa, por que usa e quais são os seus direitos, de acordo com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018). Para falar conosco sobre seus dados, escreva para <a href="mailto:{CONTATO}">{CONTATO}</a>.</p>
+
+<h2>1. O que fica só no seu aparelho</h2>
+<p>Os <strong>arquivos dos seus livros</strong> (PDF, EPUB, imagens) e as capas ficam guardados apenas no seu computador ou celular. Eles <strong>nunca</strong> são enviados aos nossos servidores. Usar o app sem conta também funciona: nesse caso, nada sai do seu aparelho.</p>
+
+<h2>2. Dados que guardamos quando você cria uma conta</h2>
+<ul>
+  <li><strong>Conta:</strong> e-mail, nome de usuário e senha (a senha é guardada de forma criptografada pelo nosso provedor de autenticação; nem nós conseguimos vê-la).</li>
+  <li><strong>Sincronização (Premium):</strong> título e autor dos livros, página e porcentagem lida, tempo de leitura por dia e os trechos que você destacou, para que fiquem iguais no PC e no celular.</li>
+  <li><strong>Comunidade (só se você ativar o perfil de leitor):</strong> nome no perfil, bio, avatar ou foto, quem você segue, suas publicações (o que está lendo, impressões, resumos, análises, trechos, recomendações), curtidas, comentários, mensagens diretas e uma miniatura da capa dos livros que você publica.</li>
+  <li><strong>Status online:</strong> o horário da última vez que o app esteve aberto, para mostrar aos seus amigos se você está online. Você pode ficar invisível.</li>
+  <li><strong>Assinatura:</strong> se você assinar o Premium, guardamos se a assinatura está ativa e até quando. Os dados do cartão ou do Pix são tratados diretamente pelo meio de pagamento, não por nós.</li>
+  <li><strong>Denúncias:</strong> o motivo e o conteúdo denunciado, para analisarmos.</li>
+</ul>
+
+<h2>3. Para que usamos</h2>
+<ul>
+  <li>Fazer o app funcionar: login, sincronização, comunidade, mensagens e assinatura (execução do contrato com você).</li>
+  <li>Manter a segurança, evitar spam e abusos e cumprir obrigações legais (legítimo interesse e obrigação legal).</li>
+  <li>Enviar e-mails necessários, como confirmação de conta e troca de senha. Não enviamos propaganda sem a sua autorização.</li>
+</ul>
+<p>Não vendemos seus dados e não os usamos para publicidade personalizada.</p>
+
+<h2>4. Quem pode ver o quê</h2>
+<ul>
+  <li>Seus dados de sincronização só são vistos por você.</li>
+  <li>Na comunidade, seu perfil público pode ser visto por outros leitores com conta. Com o <strong>perfil privado</strong>, só seguidores aprovados veem suas publicações.</li>
+  <li>Mensagens diretas só são vistas por quem enviou e por quem recebeu.</li>
+  <li>Quem você bloquear deixa de ver seu perfil e suas publicações.</li>
+</ul>
+
+<h2>5. Empresas que nos ajudam (operadores)</h2>
+<ul>
+  <li><strong>Supabase</strong>: banco de dados, login e armazenamento das fotos de perfil e miniaturas de capa.</li>
+  <li><strong>Resend</strong>: envio dos e-mails do app.</li>
+  <li><strong>Mercado Pago</strong>: processamento dos pagamentos do Premium.</li>
+  <li><strong>Microsoft Store e Google Play</strong>: distribuição do app (e, no Android, cobrança e anúncios do plano grátis, quando disponíveis).</li>
+  <li><strong>GitHub Pages</strong>: hospedagem deste site.</li>
+</ul>
+<p>Alguns desses serviços podem armazenar dados fora do Brasil, sempre com proteções compatíveis com a LGPD.</p>
+
+<h2>6. Por quanto tempo guardamos</h2>
+<p>Enquanto sua conta existir. Ao excluir a conta, apagamos seus dados da nuvem na hora. Cópias de segurança do banco podem manter dados por até alguns dias até serem substituídas.</p>
+
+<h2>7. Seus direitos</h2>
+<p>Você pode pedir a qualquer momento: confirmação e acesso aos seus dados, correção, exclusão, portabilidade, informação sobre com quem compartilhamos e revogação de consentimentos. Muita coisa você mesmo faz no app (editar perfil, apagar publicações, excluir a conta). Para o resto, escreva para <a href="mailto:{CONTATO}">{CONTATO}</a>.</p>
+
+<h2>8. Crianças e adolescentes</h2>
+<p>A comunidade do Folheia não é destinada a menores de 13 anos. Adolescentes devem usar o app com o conhecimento e a autorização dos responsáveis. Mensagens diretas só são possíveis entre pessoas que se seguem mutuamente.</p>
+
+<h2>9. Segurança</h2>
+<p>Usamos conexões criptografadas, senhas com regras fortes e regras no banco de dados que impedem uma pessoa de ver ou alterar os dados de outra. Nenhum sistema é 100% invulnerável; se houver um incidente que afete seus dados, avisaremos.</p>
+
+<h2>10. Mudanças nesta política</h2>
+<p>Se mudarmos algo importante, avisaremos no app antes de a mudança valer.</p>
+<p class="note">Este texto foi preparado para dar transparência sobre o funcionamento do app. Recomenda-se revisão por um profissional de direito antes da publicação nas lojas.</p>
+</article>'''
+
+TERMOS = f'''<article class="doc">
+<h1>Termos de Uso</h1>
+<p class="updated">Atualizados em {ATUALIZADO}</p>
+<p>Ao usar o <strong>Folheia</strong>, você concorda com estes termos. Se não concordar, não use o app.</p>
+
+<h2>1. O que é o Folheia</h2>
+<p>Um leitor de livros digitais para os arquivos que <strong>você já possui</strong>, com acompanhamento de leitura, destaques, sincronização entre aparelhos (Premium) e uma comunidade de leitores.</p>
+
+<h2>2. Seus livros e direitos autorais</h2>
+<ul>
+  <li>Você é responsável pelos arquivos que adiciona. Use apenas livros que você tem o direito de ler.</li>
+  <li>O Folheia não serve para distribuir livros: os arquivos nunca são enviados a outras pessoas.</li>
+  <li>Na comunidade, é proibido publicar ou indicar links para cópias não autorizadas de livros. Trechos compartilhados devem ser curtos (citação), e resumos e análises devem ser escritos com as suas palavras.</li>
+</ul>
+
+<h2>3. Conta</h2>
+<ul>
+  <li>Mantenha sua senha em segredo. Você é responsável pelo que for feito com a sua conta.</li>
+  <li>O nome de usuário não pode imitar outra pessoa ou marca, nem ser ofensivo.</li>
+  <li>Você pode excluir sua conta a qualquer momento no app (menu da conta → Excluir conta).</li>
+</ul>
+
+<h2>4. Regras da comunidade</h2>
+<p>Para a comunidade continuar boa para todo mundo, não é permitido:</p>
+<ul>
+  <li>Assédio, ameaças, discurso de ódio ou discriminação.</li>
+  <li>Conteúdo sexual, violento ou impróprio.</li>
+  <li>Spam, propaganda não autorizada, golpes ou links maliciosos.</li>
+  <li>Pirataria de livros (veja o item 2).</li>
+  <li>Expor dados pessoais de outras pessoas.</li>
+</ul>
+<p>Use os botões <strong>Denunciar</strong> e <strong>Bloquear</strong>. Conteúdos que violem estas regras podem ser removidos, e contas podem ser suspensas ou excluídas.</p>
+
+<h2>5. Plano grátis e Premium</h2>
+<ul>
+  <li><strong>Grátis:</strong> até 10 livros, leitura completa, destaques e modo escuro. No celular, pode exibir anúncios fora da tela de leitura.</li>
+  <li><strong>Premium (R$ 4,99/mês):</strong> livros ilimitados, sincronização entre aparelhos, backup na nuvem do progresso, horas e destaques, estatísticas completas e sem anúncios.</li>
+  <li>A assinatura renova automaticamente até ser cancelada. Você pode cancelar quando quiser; o Premium continua até o fim do período pago.</li>
+  <li>Se o Premium acabar, nada é apagado: seus livros continuam no aparelho e a leitura continua funcionando.</li>
+  <li>Pedidos de reembolso seguem o Código de Defesa do Consumidor, incluindo o direito de arrependimento em até 7 dias da contratação.</li>
+</ul>
+
+<h2>6. Disponibilidade</h2>
+<p>Trabalhamos para o app funcionar sempre, mas podem ocorrer falhas e manutenções. A leitura funciona offline; recursos online (conta, sincronização, comunidade) dependem de internet. Recomendamos guardar cópias dos seus arquivos de livros.</p>
+
+<h2>7. Mudanças</h2>
+<p>Podemos atualizar o app e estes termos. Mudanças importantes serão avisadas no app.</p>
+
+<h2>8. Contato</h2>
+<p><a href="mailto:{CONTATO}">{CONTATO}</a>. Estes termos seguem as leis brasileiras.</p>
+<p class="note">Recomenda-se revisão por um profissional de direito antes da publicação nas lojas.</p>
+</article>'''
+
+CONFIRMADO = '''<section class="panel">
+  <div data-state="loading"><div class="icon">⏳</div><h1>Confirmando…</h1></div>
+  <div data-state="ok" class="hidden"><div class="icon">✅</div><h1>E-mail confirmado!</h1>
+    <p>Sua conta do Folheia está pronta. Volte ao app e toque em <strong>Entrar</strong> com seu e-mail ou nome de usuário.</p>
+    <p class="muted">Pode fechar esta página.</p></div>
+  <div data-state="error" class="hidden"><div class="icon">⚠️</div><h1>Não deu para confirmar</h1>
+    <p id="errMsg"></p><p class="muted">Se precisar, crie a conta de novo no app ou fale com a gente.</p></div>
+</section>'''
+
+SENHA = '''<section class="panel">
+  <div data-state="loading"><div class="icon">⏳</div><h1>Abrindo…</h1></div>
+  <div data-state="form" class="hidden"><div class="icon">🔑</div><h1>Crie uma senha nova</h1>
+    <form id="pwForm" novalidate>
+      <label>Senha nova<input name="pw" type="password" autocomplete="new-password" required></label>
+      <ul class="rules"><li>8 caracteres ou mais</li><li>1 letra maiúscula</li><li>1 letra minúscula</li><li>2 números</li><li>1 caractere especial</li></ul>
+      <label>Repita a senha<input name="pw2" type="password" autocomplete="new-password" required></label>
+      <p class="error" id="formErr"></p>
+      <button class="btn" type="submit" style="width:100%">Salvar senha</button>
+    </form></div>
+  <div data-state="ok" class="hidden"><div class="icon">✅</div><h1>Senha alterada!</h1>
+    <p>Volte ao Folheia e entre com a senha nova.</p></div>
+  <div data-state="error" class="hidden"><div class="icon">⚠️</div><h1>Link inválido</h1><p id="errMsg"></p></div>
+</section>'''
+
+EXCLUIR = f'''<article class="doc">
+<h1>Como excluir sua conta</h1>
+<p>Você pode excluir sua conta do Folheia a qualquer momento:</p>
+<ol>
+  <li>Abra o Folheia e entre na sua conta.</li>
+  <li>Toque na sua foto ou inicial no topo da tela.</li>
+  <li>Escolha <strong>Excluir conta</strong>, digite EXCLUIR e confirme.</li>
+</ol>
+<p>Isso apaga da nuvem, na hora: sua conta, perfil, publicações, comentários, curtidas, mensagens, progresso sincronizado, horas e destaques. Os livros e dados guardados no seu aparelho continuam lá até você desinstalar o app.</p>
+<p>Se não conseguir acessar o app, peça a exclusão pelo e-mail <a href="mailto:{CONTATO}?subject=Excluir%20minha%20conta">{CONTATO}</a>, informando o e-mail da conta. Respondemos em até 15 dias.</p>
+</article>'''
+
+N404 = '''<section class="panel"><div class="icon">📕</div><h1>Página não encontrada</h1><p><a href="/">Voltar ao início</a></p></section>'''
+
+pages = {
+  'index.html': page('Folheia: sua biblioteca pessoal', INDEX),
+  'privacidade.html': page('Política de Privacidade · Folheia', PRIVACIDADE),
+  'termos.html': page('Termos de Uso · Folheia', TERMOS),
+  'excluir-conta.html': page('Excluir conta · Folheia', EXCLUIR),
+  'confirmado.html': page('E-mail confirmado · Folheia', CONFIRMADO, scripts='<script src="/assets/auth.js"></script><script>Folheia.confirmPage()</script>'),
+  'senha.html': page('Nova senha · Folheia', SENHA, scripts='<script src="/assets/auth.js"></script><script>Folheia.passwordPage()</script>'),
+  '404.html': page('Página não encontrada · Folheia', N404),
+}
+for name, html in pages.items():
+    (ROOT / name).write_text(html, encoding='utf-8')
+(ROOT / 'CNAME').write_text('folheiaapp.com.br\n')
+(ROOT / '.nojekyll').write_text('')
+print('ok', ', '.join(pages))
