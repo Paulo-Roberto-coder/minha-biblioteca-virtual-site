@@ -2,7 +2,7 @@
 # Uso: python3 tools/gerar.py
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CONTATO = 'contato@folheiaapp.com.br'
+CONTATO = 'dusttyeeapps@gmail.com'
 ATUALIZADO = '1º de dezembro de 2026'
 
 def page(title, body, bodyclass='', desc='Folheia: leia seus PDFs e EPUBs, acompanhe o progresso e as horas de leitura, destaque trechos e converse com outros leitores.', scripts=''):
