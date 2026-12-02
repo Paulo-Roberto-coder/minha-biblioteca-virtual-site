@@ -83,25 +83,40 @@ INDEX = f'''<div class="bg" aria-hidden="true"><img src="/assets/estante-fundo.s
         <h2>Pare no PC. <em>Continue no celular.</em></h2>
         <p>Progresso, horas de leitura e destaques no mesmo ponto em todos os aparelhos. Os arquivos dos livros nunca saem deles.</p>
       </div>
+      <div class="scene-text" data-i="4">
+        <span class="eyebrow">05 · Comunidade</span>
+        <h2>Compartilhe trechos, <em>resumos e análises.</em></h2>
+        <p>Publique a citação que te marcou, resuma um capítulo ou o livro inteiro, ou escreva sua análise. Cada tipo de post tem sua cor, com a capa e o seu progresso de leitura.</p>
+      </div>
+      <div class="scene-text" data-i="5">
+        <span class="eyebrow">06 · Conversas</span>
+        <h2>Leia junto. <em>Converse sobre o livro.</em></h2>
+        <p>Curta, comente e responda em discussões. Mande mensagens para os amigos e veja quem está online agora.</p>
+      </div>
     </div>
     <div class="devices">
       <div class="laptop">
         <div class="lid"><div class="screen">
-          <img src="/assets/telas/pc-estante.webp" alt="Estante do Folheia no computador" data-i="0">
-          <img src="/assets/telas/pc-leitor.webp" alt="Leitor do Folheia" data-i="1" loading="lazy">
-          <img src="/assets/telas/pc-escuro.webp" alt="Leitor no modo escuro" data-i="2" loading="lazy">
+          <img src="/assets/telas/pc-estante.webp" alt="Estante do Folheia no computador" data-s="0">
+          <img src="/assets/telas/pc-leitor.webp" alt="Leitor do Folheia" data-s="1 3" loading="lazy">
+          <img src="/assets/telas/pc-escuro.webp" alt="Leitor no modo escuro" data-s="2" loading="lazy">
+          <img src="/assets/telas/pc-feed.webp" alt="Feed da comunidade com trechos e resumos" data-s="4" loading="lazy">
+          <img src="/assets/telas/pc-chat.webp" alt="Conversa entre leitores" data-s="5" loading="lazy">
         </div></div>
         <div class="base"></div>
       </div>
       <div class="phone">
         <div class="screen">
-          <img src="/assets/telas/cel-estante.webp" alt="Estante do Folheia no celular" data-i="0">
-          <img src="/assets/telas/cel-leitor.webp" alt="Leitor do Folheia no celular" data-i="1" loading="lazy">
-          <img src="/assets/telas/cel-escuro.webp" alt="Leitor no modo escuro no celular" data-i="2" loading="lazy">
+          <img src="/assets/telas/cel-estante.webp" alt="Estante do Folheia no celular" data-s="0">
+          <img src="/assets/telas/cel-leitor.webp" alt="Leitor do Folheia no celular" data-s="1 3" loading="lazy">
+          <img src="/assets/telas/cel-escuro.webp" alt="Leitor no modo escuro no celular" data-s="2" loading="lazy">
+          <img src="/assets/telas/cel-feed.webp" alt="Feed da comunidade no celular" data-s="4" data-m="4" loading="lazy">
+          <img src="/assets/telas/cel-comentarios.webp" alt="Comentários e respostas" data-s="4" data-pc="4" loading="lazy">
+          <img src="/assets/telas/cel-chat.webp" alt="Chat no celular" data-s="5" loading="lazy">
         </div>
       </div>
     </div>
-    <div class="dots" aria-hidden="true"><b>01</b><span></span><b>04</b></div>
+    <div class="dots" aria-hidden="true"><b>01</b><span></span><b>06</b></div>
   </div>
 </section>
 
@@ -112,9 +127,11 @@ INDEX = f'''<div class="bg" aria-hidden="true"><img src="/assets/estante-fundo.s
     <div class="card"><strong>📚 Sua estante</strong><span>Seus livros ficam no seu aparelho, com capas, categorias automáticas e uma estante de madeira para navegar.</span></div>
     <div class="card"><strong>📖 Leitor confortável</strong><span>Role a página ou folheie página por página, com modo escuro que preserva as figuras, zoom e letra ajustável.</span></div>
     <div class="card"><strong>⏱️ Progresso e horas</strong><span>Volte sempre de onde parou e veja quanto tempo você leu por dia e por livro.</span></div>
-    <div class="card"><strong>🖍️ Destaques</strong><span>Marque trechos em quatro cores, inclusive em livros escaneados, e compartilhe os seus favoritos.</span></div>
+    <div class="card"><strong>🖍️ Destaques e citações</strong><span>Marque trechos em quatro cores, inclusive em livros escaneados, e compartilhe a citação no feed com um toque.</span></div>
     <div class="card"><strong>🔄 PC e celular juntos</strong><span>No Premium, progresso, horas e destaques sincronizam entre os aparelhos. Os arquivos dos livros nunca saem dos seus aparelhos.</span></div>
-    <div class="card"><strong>💬 Comunidade de leitores</strong><span>Siga leitores, publique impressões, resumos por capítulo e análises, comente e converse com seus amigos.</span></div>
+    <div class="card"><strong>📝 Resumos e análises</strong><span>Resuma capítulo por capítulo ou o livro inteiro, escreva análises e dê nota. Seu perfil vira um diário de leitura.</span></div>
+    <div class="card"><strong>💬 Comentários e conversas</strong><span>Curta, comente e responda em discussões, recomende livros para amigos e converse no chat.</span></div>
+    <div class="card"><strong>👥 Siga leitores</strong><span>Veja o que seus amigos estão lendo e o progresso de cada um. Seu perfil pode ser público ou privado.</span></div>
   </div>
 </section>
 
@@ -167,13 +184,15 @@ INDEX = f'''<div class="bg" aria-hidden="true"><img src="/assets/estante-fundo.s
   if (el) {{ el.classList.add('is-mine'); el.parentNode.insertBefore(el, el.parentNode.firstChild); }}
 
   var story = document.querySelector('.story'), stage = document.querySelector('.stage'), bar = document.querySelector('.dots span'), num = document.querySelector('.dots b');
-  var N = 4, last = -1;
+  var N = 6, last = -1, imgs = document.querySelectorAll('.screen img'), mq = matchMedia('(max-width: 820px)');
   function onScroll() {{
     var r = story.getBoundingClientRect(), span = story.offsetHeight - innerHeight;
     var prog = Math.min(1, Math.max(0, -r.top / span));
     var i = Math.min(N - 1, Math.floor(prog * N * 0.999));
     bar.style.setProperty('--p', prog);
-    if (i !== last) {{ last = i; stage.dataset.scene = i; num.textContent = '0' + (i + 1); document.body.classList.toggle('noite', i === 2); }}
+    if (i !== last) {{ last = i; stage.dataset.scene = i; var mob = mq.matches;
+      imgs.forEach(function (im) {{ var on = (' ' + im.dataset.s + ' ').indexOf(' ' + i + ' ') > -1; if (on && im.dataset.m && !mob) on = false; if (on && im.dataset.pc && mob) on = false; im.classList.toggle('on', on); }});
+      stage.classList.toggle('both', i === 3 || i === 4 || (i === 5 && !mob)); num.textContent = '0' + (i + 1); document.body.classList.toggle('noite', i === 2); }}
     document.body.classList.toggle('na-historia', r.bottom > 70);
   }}
   addEventListener('scroll', onScroll, {{ passive: true }}); addEventListener('resize', onScroll); onScroll();
