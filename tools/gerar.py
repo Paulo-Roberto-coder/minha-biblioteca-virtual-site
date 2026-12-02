@@ -20,7 +20,7 @@ def page(title, body, desc='Folheia: leia seus PDFs e EPUBs, acompanhe o progres
 <body>
 <header class="top">
   <a class="brand" href="/"><img src="/assets/icone-180.png" alt="">Folheia</a>
-  <nav><a href="/#recursos">Recursos</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></nav>
+  <nav><a href="/#recursos">Recursos</a><a href="/#planos">Planos</a><a class="nav-cta" href="/#baixar">Baixar</a></nav>
 </header>
 <main>
 {body}
@@ -34,23 +34,112 @@ def page(title, body, desc='Folheia: leia seus PDFs e EPUBs, acompanhe o progres
 </html>
 '''
 
-INDEX = '''<section class="hero">
+# Links de download: troque None pelo link quando cada versão estiver na loja.
+LINKS = {
+  'windows': None,   # ex.: 'https://apps.microsoft.com/detail/XXXXXXXX'
+  'android': None,   # ex.: 'https://play.google.com/store/apps/details?id=...'
+  'ios': None,       # ex.: 'https://apps.apple.com/br/app/...'
+}
+
+def baixar(chave, icone, nome, onde):
+    url = LINKS[chave]
+    botao = (f'<a class="btn" href="{url}" target="_blank" rel="noopener">Baixar</a>' if url
+             else '<span class="btn" aria-disabled="true">Em breve</span>')
+    return f'''<div class="dl" data-os="{chave}">
+    <span class="dl-icon" aria-hidden="true">{icone}</span>
+    <strong>{nome}</strong>
+    <span class="muted">{onde}</span>
+    {botao}
+    <em class="dl-tag">Para o seu aparelho</em>
+  </div>'''
+
+ICON_WIN = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.5 1.3L21 21v-8.4h-9.5zm0-15.6v7.3H21V3z"/></svg>'
+ICON_AND = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 1 0-.7.4l1.8 3.1A10 10 0 0 0 1 17.5h22a10 10 0 0 0-5.4-8M7 15a1 1 0 1 1 0-2 1 1 0 0 1 0 2m10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/></svg>'
+ICON_IOS = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1M13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5"/></svg>'
+
+INDEX = f'''<section class="hero">
   <span class="eyebrow">Sua biblioteca pessoal</span>
   <h1>Folheia</h1>
   <p>Leia seus PDFs, EPUBs e livros escaneados num só lugar, acompanhe seu progresso e suas horas de leitura, e troque ideias com outros leitores.</p>
-  <div class="shelf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="hero-actions"><a class="btn" href="#baixar">Baixar grátis</a><a class="btn ghost" href="#recursos">Conhecer o app</a></div>
 </section>
-<section class="features" id="recursos">
-  <div class="card"><strong>📚 Sua estante</strong><span>Seus livros ficam no seu aparelho, com capas, categorias automáticas e uma estante bonita para navegar.</span></div>
-  <div class="card"><strong>📖 Leitor confortável</strong><span>Role ou folheie página por página, com modo escuro, zoom e letra ajustável.</span></div>
-  <div class="card"><strong>⏱️ Progresso e horas</strong><span>Volte sempre de onde parou e veja quanto tempo você leu por dia e por livro.</span></div>
-  <div class="card"><strong>🖍️ Destaques</strong><span>Marque trechos em quatro cores, inclusive em livros escaneados.</span></div>
-  <div class="card"><strong>🔄 PC e celular juntos</strong><span>No Premium, progresso, horas e destaques sincronizam entre os aparelhos. Os arquivos dos livros nunca saem dos seus aparelhos.</span></div>
-  <div class="card"><strong>💬 Comunidade</strong><span>Siga leitores, compartilhe trechos, resumos e análises, e converse com seus amigos.</span></div>
+
+<div class="mock" aria-hidden="true">
+  <div class="mock-bar"><i></i><i></i><i></i><span>Folheia</span></div>
+  <div class="mock-body">
+    <div class="mock-side">
+      <b>Continuar lendo</b>
+      <div class="mock-cover" style="--c:#2f5d50"></div>
+      <div class="mock-progress"><span style="width:62%"></span></div>
+      <small>62% · 4h12 lidas</small>
+    </div>
+    <div class="mock-shelf">
+      <div class="row"><i style="--c:#7b1e2b;--h:88%"></i><i style="--c:#5f8fc2;--h:100%"></i><i style="--c:#e2a72a;--h:80%"></i><i style="--c:#2f5d50;--h:94%"></i><i style="--c:#5c4f78;--h:86%"></i><i style="--c:#c0623b;--h:98%"></i><i style="--c:#3c6e8f;--h:84%"></i></div>
+      <div class="row"><i style="--c:#5c4f78;--h:92%"></i><i style="--c:#e2a72a;--h:84%"></i><i style="--c:#7b1e2b;--h:98%"></i><i style="--c:#3c6e8f;--h:88%"></i><i style="--c:#2f5d50;--h:80%"></i><i style="--c:#c0623b;--h:94%"></i></div>
+    </div>
+  </div>
+</div>
+
+<section id="recursos">
+  <h2 class="section-title">O que dá para fazer</h2>
+  <div class="features">
+    <div class="card"><strong>📚 Sua estante</strong><span>Seus livros ficam no seu aparelho, com capas, categorias automáticas e uma estante de madeira para navegar.</span></div>
+    <div class="card"><strong>📖 Leitor confortável</strong><span>Role a página ou folheie página por página, com modo escuro que preserva as figuras, zoom e letra ajustável.</span></div>
+    <div class="card"><strong>⏱️ Progresso e horas</strong><span>Volte sempre de onde parou e veja quanto tempo você leu por dia e por livro.</span></div>
+    <div class="card"><strong>🖍️ Destaques</strong><span>Marque trechos em quatro cores, inclusive em livros escaneados, e compartilhe os seus favoritos.</span></div>
+    <div class="card"><strong>🔄 PC e celular juntos</strong><span>No Premium, progresso, horas e destaques sincronizam entre os aparelhos. Os arquivos dos livros nunca saem dos seus aparelhos.</span></div>
+    <div class="card"><strong>💬 Comunidade de leitores</strong><span>Siga leitores, publique impressões, resumos por capítulo e análises, comente e converse com seus amigos.</span></div>
+  </div>
 </section>
-<section class="cta">
-  <p class="muted">Em breve na Microsoft Store e no Google Play.</p>
-</section>'''
+
+<section class="steps">
+  <h2 class="section-title">Como funciona</h2>
+  <ol>
+    <li><strong>Baixe o Folheia</strong><span>No computador ou no celular. É grátis.</span></li>
+    <li><strong>Adicione seus livros</strong><span>Arraste seus PDFs e EPUBs. O app monta a estante e as capas sozinho.</span></li>
+    <li><strong>Leia do seu jeito</strong><span>O Folheia guarda onde você parou e conta suas horas de leitura.</span></li>
+  </ol>
+</section>
+
+<section id="planos">
+  <h2 class="section-title">Planos</h2>
+  <div class="plans">
+    <div class="plan">
+      <h3>Grátis</h3><p class="price">R$ 0</p>
+      <ul><li>Até 10 livros</li><li>Leitura completa, destaques e modo escuro</li><li>Progresso e horas no aparelho</li><li>Comunidade de leitores</li><li>Anúncios só na tela da estante</li></ul>
+    </div>
+    <div class="plan featured">
+      <h3>Premium</h3><p class="price">R$ 4,99<small>/mês</small></p>
+      <ul><li>Livros ilimitados</li><li>Sincroniza PC e celular</li><li>Backup na nuvem</li><li>Estatísticas completas</li><li>Sem anúncios</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="baixar" class="download">
+  <h2 class="section-title">Baixe o Folheia</h2>
+  <div class="dls">
+    {baixar('windows', ICON_WIN, 'Windows', 'Microsoft Store')}
+    {baixar('android', ICON_AND, 'Android', 'Google Play')}
+    {baixar('ios', ICON_IOS, 'iPhone e iPad', 'App Store')}
+  </div>
+</section>
+
+<section class="faq">
+  <h2 class="section-title">Perguntas frequentes</h2>
+  <details><summary>Meus livros vão para a internet?</summary><p>Não. Os arquivos dos livros ficam só no seu aparelho. Na nuvem ficam apenas progresso, horas e destaques, e só se você for Premium.</p></details>
+  <details><summary>Preciso criar conta?</summary><p>Não para ler. A conta é necessária para sincronizar entre aparelhos e para participar da comunidade.</p></details>
+  <details><summary>Funciona sem internet?</summary><p>Sim. A leitura funciona totalmente offline. A sincronização acontece quando você volta a ficar online.</p></details>
+  <details><summary>Quais formatos o Folheia abre?</summary><p>PDF, EPUB e livros escaneados (PDF com imagens das páginas).</p></details>
+  <details><summary>Como cancelo o Premium?</summary><p>Quando quiser, sem multa, pelo app ou pela sua conta do Mercado Pago. Você continua Premium até o fim do período já pago.</p></details>
+</section>
+
+<script>
+(function () {{
+  var ua = navigator.userAgent, os = /android/i.test(ua) ? 'android' : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && 'ontouchend' in document) ? 'ios' : /windows/i.test(ua) ? 'windows' : '';
+  var el = os && document.querySelector('.dl[data-os="' + os + '"]');
+  if (el) {{ el.classList.add('is-mine'); el.parentNode.insertBefore(el, el.parentNode.firstChild); }}
+}})();
+</script>'''
 
 PRIVACIDADE = f'''<article class="doc">
 <h1>Política de Privacidade</h1>
