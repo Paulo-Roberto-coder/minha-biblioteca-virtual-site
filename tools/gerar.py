@@ -322,6 +322,12 @@ CONFIRMADO = '''<section class="panel">
     <p id="errMsg"></p><p class="muted">Se precisar, crie a conta de novo no app ou fale com a gente.</p></div>
 </section>'''
 
+ASSINATURA = '''<section class="panel">
+  <div class="icon">🎉</div><h1>Pagamento enviado!</h1>
+  <p>Obrigado por assinar o <strong>Folheia Premium</strong>. Volte ao app: em instantes ele libera os livros ilimitados e a sincronização.</p>
+  <p class="muted">Se ainda aparecer o plano grátis, toque em <strong>Já paguei</strong> na tela de planos. Você pode cancelar quando quiser, pelo app ou pela sua conta do Mercado Pago.</p>
+</section>'''
+
 SENHA = '''<section class="panel">
   <div data-state="loading"><div class="icon">⏳</div><h1>Abrindo…</h1></div>
   <div data-state="form" class="hidden"><div class="icon">🔑</div><h1>Crie uma senha nova</h1>
@@ -358,6 +364,7 @@ pages = {
   'excluir-conta.html': page('Excluir conta · Folheia', EXCLUIR),
   'confirmado.html': page('E-mail confirmado · Folheia', CONFIRMADO, scripts='<script src="/assets/auth.js"></script><script>Folheia.confirmPage()</script>'),
   'senha.html': page('Nova senha · Folheia', SENHA, scripts='<script src="/assets/auth.js"></script><script>Folheia.passwordPage()</script>'),
+  'assinatura.html': page('Assinatura · Folheia', ASSINATURA),
   '404.html': page('Página não encontrada · Folheia', N404),
 }
 for name, html in pages.items():
