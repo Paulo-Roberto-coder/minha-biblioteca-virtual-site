@@ -97,7 +97,16 @@ INDEX = f'''<div class="bg" aria-hidden="true"><img src="/assets/estante-fundo.s
     <div class="devices">
       <div class="laptop">
         <div class="lid"><div class="screen">
-          <img src="/assets/telas/pc-estante.webp" alt="Estante do Folheia no computador" data-s="0">
+<div class="mini-app" data-s="0" aria-label="Estante do Folheia: passe o mouse nos livros">
+  <div class="mini-inner">
+    <div class="mini-top"><span class="mini-brand">Folheia <small>sua biblioteca</small></span><nav><span>Acervo</span><span>Categorias</span><span>Progresso</span><span>Leitores</span></nav><span class="mini-add">+ Adicionar</span></div>
+    <p class="mini-eyebrow">Sua estante pessoal</p>
+    <p class="mini-title">FOLHEIA</p>
+    <p class="mini-hint">Passe o mouse para virar a capa</p>
+    <div class="rack-wrap"><div class="rack"><div class="rack-row"><button class="rack-book is-active" type="button" data-idx="0" data-title="Dom Casmurro" data-meta="Machado de Assis · 34% lido" style="--spine-bg:#7b1e2b;--spine-ink:#fff;--i:0"><span class="book-3d"><span class="book-face book-front"><img src="/assets/telas/capas/1.webp" alt=""><span class="rack-progress"><i style="width:34%"></i></span><span class="front-pct">34%</span></span><span class="book-face book-spine" aria-hidden="true"><span>Dom Casmurro</span><em class="spine-pct">34%</em></span></span></button><button class="rack-book" type="button" data-idx="1" data-title="O Alienista" data-meta="Machado de Assis · Concluído" style="--spine-bg:#1f2a44;--spine-ink:#fff;--i:1"><span class="book-3d"><span class="book-face book-front"><img src="/assets/telas/capas/5.webp" alt=""><span class="rack-progress"><i style="width:100%"></i></span><span class="front-pct">100%</span></span><span class="book-face book-spine" aria-hidden="true"><span>O Alienista</span><em class="spine-pct">100%</em></span></span></button><button class="rack-book" type="button" data-idx="2" data-title="Memórias Póstumas de Brás Cubas" data-meta="Machado de Assis · 62% lido" style="--spine-bg:#2f5d50;--spine-ink:#fff;--i:2"><span class="book-3d"><span class="book-face book-front"><img src="/assets/telas/capas/4.webp" alt=""><span class="rack-progress"><i style="width:62%"></i></span><span class="front-pct">62%</span></span><span class="book-face book-spine" aria-hidden="true"><span>Memórias Póstumas de Brás Cubas</span><em class="spine-pct">62%</em></span></span></button><button class="rack-book" type="button" data-idx="3" data-title="Iracema" data-meta="José de Alencar · Não iniciado" style="--spine-bg:#3c6e8f;--spine-ink:#fff;--i:3"><span class="book-3d"><span class="book-face book-front"><img src="/assets/telas/capas/2.webp" alt=""><span class="rack-progress"><i style="width:0%"></i></span><span class="front-pct">0%</span></span><span class="book-face book-spine" aria-hidden="true"><span>Iracema</span><em class="spine-pct">0%</em></span></span></button><button class="rack-book" type="button" data-idx="4" data-title="O Cortiço" data-meta="Aluísio Azevedo · 12% lido" style="--spine-bg:#c0623b;--spine-ink:#fff;--i:4"><span class="book-3d"><span class="book-face book-front"><img src="/assets/telas/capas/6.webp" alt=""><span class="rack-progress"><i style="width:12%"></i></span><span class="front-pct">12%</span></span><span class="book-face book-spine" aria-hidden="true"><span>O Cortiço</span><em class="spine-pct">12%</em></span></span></button><button class="rack-book" type="button" data-idx="5" data-title="Quincas Borba" data-meta="Machado de Assis · Não iniciado" style="--spine-bg:#264653;--spine-ink:#fff;--i:5"><span class="book-3d"><span class="book-face book-front"><img src="/assets/telas/capas/9.webp" alt=""><span class="rack-progress"><i style="width:0%"></i></span><span class="front-pct">0%</span></span><span class="book-face book-spine" aria-hidden="true"><span>Quincas Borba</span><em class="spine-pct">0%</em></span></span></button><button class="rack-book" type="button" data-idx="6" data-title="Senhora" data-meta="José de Alencar · Não iniciado" style="--spine-bg:#5c4f78;--spine-ink:#fff;--i:6"><span class="book-3d"><span class="book-face book-front"><img src="/assets/telas/capas/10.webp" alt=""><span class="rack-progress"><i style="width:0%"></i></span><span class="front-pct">0%</span></span><span class="book-face book-spine" aria-hidden="true"><span>Senhora</span><em class="spine-pct">0%</em></span></span></button><button class="rack-book" type="button" data-idx="7" data-title="A Moreninha" data-meta="Joaquim Manuel de Macedo · 48% lido" style="--spine-bg:#b5485d;--spine-ink:#fff;--i:7"><span class="book-3d"><span class="book-face book-front"><img src="/assets/telas/capas/0.webp" alt=""><span class="rack-progress"><i style="width:48%"></i></span><span class="front-pct">48%</span></span><span class="book-face book-spine" aria-hidden="true"><span>A Moreninha</span><em class="spine-pct">48%</em></span></span></button><button class="rack-book" type="button" data-idx="8" data-title="O Guarani" data-meta="José de Alencar · Não iniciado" style="--spine-bg:#2d6a4f;--spine-ink:#fff;--i:8"><span class="book-3d"><span class="book-face book-front"><img src="/assets/telas/capas/7.webp" alt=""><span class="rack-progress"><i style="width:0%"></i></span><span class="front-pct">0%</span></span><span class="book-face book-spine" aria-hidden="true"><span>O Guarani</span><em class="spine-pct">0%</em></span></span></button></div></div></div>
+    <div class="mini-detail"><strong data-mini-title>Dom Casmurro</strong><small data-mini-meta>Machado de Assis · 34% lido</small></div>
+  </div>
+</div>
           <img src="/assets/telas/pc-leitor.webp" alt="Leitor do Folheia" data-s="1 3" loading="lazy">
           <img src="/assets/telas/pc-escuro.webp" alt="Leitor no modo escuro" data-s="2" loading="lazy">
           <img src="/assets/telas/pc-feed.webp" alt="Feed da comunidade com trechos e resumos" data-s="4" loading="lazy">
@@ -184,7 +193,7 @@ INDEX = f'''<div class="bg" aria-hidden="true"><img src="/assets/estante-fundo.s
   if (el) {{ el.classList.add('is-mine'); el.parentNode.insertBefore(el, el.parentNode.firstChild); }}
 
   var story = document.querySelector('.story'), stage = document.querySelector('.stage'), bar = document.querySelector('.dots span'), num = document.querySelector('.dots b');
-  var N = 6, last = -1, imgs = document.querySelectorAll('.screen img'), mq = matchMedia('(max-width: 820px)');
+  var N = 6, last = -1, imgs = document.querySelectorAll('.screen > img, .screen > .mini-app'), mq = matchMedia('(max-width: 820px)');
   function onScroll() {{
     var r = story.getBoundingClientRect(), span = story.offsetHeight - innerHeight;
     var prog = Math.min(1, Math.max(0, -r.top / span));
@@ -196,6 +205,24 @@ INDEX = f'''<div class="bg" aria-hidden="true"><img src="/assets/estante-fundo.s
     document.body.classList.toggle('na-historia', r.bottom > 70);
   }}
   addEventListener('scroll', onScroll, {{ passive: true }}); addEventListener('resize', onScroll); onScroll();
+
+  // estante viva dentro do notebook: mesma interação do app (passar o mouse abre o livro)
+  var mini = document.querySelector('.mini-app');
+  if (mini) {{
+    var inner = mini.querySelector('.mini-inner');
+    var fit = function () {{ inner.style.transform = 'scale(' + (mini.clientWidth / 1100) + ')'; }};
+    fit(); addEventListener('resize', fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(mini);
+    var t = mini.querySelector('[data-mini-title]'), m = mini.querySelector('[data-mini-meta]');
+    var activate = function (b) {{
+      mini.querySelectorAll('.rack-book').forEach(function (x) {{ x.classList.toggle('is-active', x === b); }});
+      t.textContent = b.dataset.title; m.textContent = b.dataset.meta;
+    }};
+    mini.querySelectorAll('.rack-book').forEach(function (b) {{
+      b.addEventListener('pointerenter', function (e) {{ if (e.pointerType === 'mouse') activate(b); }});
+      b.addEventListener('click', function () {{ activate(b); }});
+    }});
+  }}
 }})();
 </script>'''
 
