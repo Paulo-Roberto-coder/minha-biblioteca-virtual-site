@@ -367,8 +367,21 @@ pages = {
   'assinatura.html': page('Assinatura · Folheia', ASSINATURA),
   '404.html': page('Página não encontrada · Folheia', N404),
 }
+# Para o Google: endereço oficial de cada página, prévia ao compartilhar e páginas que não devem aparecer na busca.
+BASE = 'https://folheiaapp.com.br'
+PUBLICAS = ['index.html', 'privacidade.html', 'termos.html', 'excluir-conta.html']
 for name, html in pages.items():
+    url = BASE + ('/' if name == 'index.html' else '/' + name)
+    extra = (f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="website">\n'
+             f'<meta property="og:site_name" content="Folheia">\n<meta property="og:url" content="{url}">\n'
+             f'<meta property="og:image" content="{BASE}/assets/telas/pc-estante.webp">\n')
+    if name not in PUBLICAS:
+        extra = '<meta name="robots" content="noindex">\n'
+    html = html.replace('<link rel="icon"', extra + '<link rel="icon"', 1)
     (ROOT / name).write_text(html, encoding='utf-8')
+(ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
+(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join(f'  <url><loc>{BASE}{"/" if n == "index.html" else "/" + n}</loc></url>\n' for n in PUBLICAS) + '</urlset>\n')
 (ROOT / 'CNAME').write_text('folheiaapp.com.br\n')
 (ROOT / '.nojekyll').write_text('')
 print('ok', ', '.join(pages))
