@@ -5,7 +5,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTATO = 'contato@folheiaapp.com.br'
 ATUALIZADO = '1º de dezembro de 2026'
 
-def page(title, body, desc='Folheia: leia seus PDFs e EPUBs, acompanhe o progresso e as horas de leitura, destaque trechos e converse com outros leitores.', scripts=''):
+def page(title, body, bodyclass='', desc='Folheia: leia seus PDFs e EPUBs, acompanhe o progresso e as horas de leitura, destaque trechos e converse com outros leitores.', scripts=''):
     return f'''<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -17,7 +17,7 @@ def page(title, body, desc='Folheia: leia seus PDFs e EPUBs, acompanhe o progres
 <link rel="apple-touch-icon" href="/assets/icone-180.png">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
+<body class="{bodyclass}">
 <header class="top">
   <a class="brand" href="/"><img src="/assets/icone-180.png" alt="">Folheia</a>
   <nav><a href="/#recursos">Recursos</a><a href="/#planos">Planos</a><a class="nav-cta" href="/#baixar">Baixar</a></nav>
@@ -57,29 +57,55 @@ ICON_WIN = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5 10.5 4.
 ICON_AND = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 1 0-.7.4l1.8 3.1A10 10 0 0 0 1 17.5h22a10 10 0 0 0-5.4-8M7 15a1 1 0 1 1 0-2 1 1 0 0 1 0 2m10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/></svg>'
 ICON_IOS = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1M13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5"/></svg>'
 
-INDEX = f'''<section class="hero">
-  <span class="eyebrow">Sua biblioteca pessoal</span>
-  <h1>Folheia</h1>
-  <p>Leia seus PDFs, EPUBs e livros escaneados num só lugar, acompanhe seu progresso e suas horas de leitura, e troque ideias com outros leitores.</p>
-  <div class="hero-actions"><a class="btn" href="#baixar">Baixar grátis</a><a class="btn ghost" href="#recursos">Conhecer o app</a></div>
+INDEX = f'''<div class="bg" aria-hidden="true"><img src="/assets/estante-fundo.svg" alt=""><i class="lamp"></i></div>
+
+<section class="story" id="topo">
+  <div class="stage" data-scene="0">
+    <div class="copy">
+      <div class="scene-text" data-i="0">
+        <span class="eyebrow">Folheia · sua biblioteca pessoal</span>
+        <h1>Sua estante inteira. <em>Num só lugar.</em></h1>
+        <p>PDFs, EPUBs e livros escaneados organizados numa estante de verdade, com capas e categorias automáticas.</p>
+        <div class="hero-actions"><a class="btn light" href="#baixar">Baixar grátis</a><a class="btn ghost light" href="#recursos">Conhecer o app</a></div>
+      </div>
+      <div class="scene-text" data-i="1">
+        <span class="eyebrow">02 · Leitor</span>
+        <h2>Folheie como <em>um livro de verdade.</em></h2>
+        <p>Vire página por página com uma animação suave, ou role a leitura. Zoom, letra ajustável e destaques em quatro cores.</p>
+      </div>
+      <div class="scene-text" data-i="2">
+        <span class="eyebrow">03 · Modo escuro</span>
+        <h2>Feito para ler <em>à noite.</em></h2>
+        <p>Escureça a página sem estragar as figuras do livro. Seus olhos agradecem.</p>
+      </div>
+      <div class="scene-text" data-i="3">
+        <span class="eyebrow">04 · Sincronização</span>
+        <h2>Pare no PC. <em>Continue no celular.</em></h2>
+        <p>Progresso, horas de leitura e destaques no mesmo ponto em todos os aparelhos. Os arquivos dos livros nunca saem deles.</p>
+      </div>
+    </div>
+    <div class="devices">
+      <div class="laptop">
+        <div class="lid"><div class="screen">
+          <img src="/assets/telas/pc-estante.webp" alt="Estante do Folheia no computador" data-i="0">
+          <img src="/assets/telas/pc-leitor.webp" alt="Leitor do Folheia" data-i="1" loading="lazy">
+          <img src="/assets/telas/pc-escuro.webp" alt="Leitor no modo escuro" data-i="2" loading="lazy">
+        </div></div>
+        <div class="base"></div>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <img src="/assets/telas/cel-estante.webp" alt="Estante do Folheia no celular" data-i="0">
+          <img src="/assets/telas/cel-leitor.webp" alt="Leitor do Folheia no celular" data-i="1" loading="lazy">
+          <img src="/assets/telas/cel-escuro.webp" alt="Leitor no modo escuro no celular" data-i="2" loading="lazy">
+        </div>
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"><b>01</b><span></span><b>04</b></div>
+  </div>
 </section>
 
-<div class="mock" aria-hidden="true">
-  <div class="mock-bar"><i></i><i></i><i></i><span>Folheia</span></div>
-  <div class="mock-body">
-    <div class="mock-side">
-      <b>Continuar lendo</b>
-      <div class="mock-cover" style="--c:#2f5d50"></div>
-      <div class="mock-progress"><span style="width:62%"></span></div>
-      <small>62% · 4h12 lidas</small>
-    </div>
-    <div class="mock-shelf">
-      <div class="row"><i style="--c:#7b1e2b;--h:88%"></i><i style="--c:#5f8fc2;--h:100%"></i><i style="--c:#e2a72a;--h:80%"></i><i style="--c:#2f5d50;--h:94%"></i><i style="--c:#5c4f78;--h:86%"></i><i style="--c:#c0623b;--h:98%"></i><i style="--c:#3c6e8f;--h:84%"></i></div>
-      <div class="row"><i style="--c:#5c4f78;--h:92%"></i><i style="--c:#e2a72a;--h:84%"></i><i style="--c:#7b1e2b;--h:98%"></i><i style="--c:#3c6e8f;--h:88%"></i><i style="--c:#2f5d50;--h:80%"></i><i style="--c:#c0623b;--h:94%"></i></div>
-    </div>
-  </div>
-</div>
-
+<div class="content">
 <section id="recursos">
   <h2 class="section-title">O que dá para fazer</h2>
   <div class="features">
@@ -132,12 +158,25 @@ INDEX = f'''<section class="hero">
   <details><summary>Quais formatos o Folheia abre?</summary><p>PDF, EPUB e livros escaneados (PDF com imagens das páginas).</p></details>
   <details><summary>Como cancelo o Premium?</summary><p>Quando quiser, sem multa, pelo app ou pela sua conta do Mercado Pago. Você continua Premium até o fim do período já pago.</p></details>
 </section>
+</div>
 
 <script>
 (function () {{
   var ua = navigator.userAgent, os = /android/i.test(ua) ? 'android' : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && 'ontouchend' in document) ? 'ios' : /windows/i.test(ua) ? 'windows' : '';
   var el = os && document.querySelector('.dl[data-os="' + os + '"]');
   if (el) {{ el.classList.add('is-mine'); el.parentNode.insertBefore(el, el.parentNode.firstChild); }}
+
+  var story = document.querySelector('.story'), stage = document.querySelector('.stage'), bar = document.querySelector('.dots span'), num = document.querySelector('.dots b');
+  var N = 4, last = -1;
+  function onScroll() {{
+    var r = story.getBoundingClientRect(), span = story.offsetHeight - innerHeight;
+    var prog = Math.min(1, Math.max(0, -r.top / span));
+    var i = Math.min(N - 1, Math.floor(prog * N * 0.999));
+    bar.style.setProperty('--p', prog);
+    if (i !== last) {{ last = i; stage.dataset.scene = i; num.textContent = '0' + (i + 1); document.body.classList.toggle('noite', i === 2); }}
+    document.body.classList.toggle('na-historia', r.bottom > 70);
+  }}
+  addEventListener('scroll', onScroll, {{ passive: true }}); addEventListener('resize', onScroll); onScroll();
 }})();
 </script>'''
 
@@ -294,7 +333,7 @@ EXCLUIR = f'''<article class="doc">
 N404 = '''<section class="panel"><div class="icon">📕</div><h1>Página não encontrada</h1><p><a href="/">Voltar ao início</a></p></section>'''
 
 pages = {
-  'index.html': page('Folheia: sua biblioteca pessoal', INDEX),
+  'index.html': page('Folheia: sua biblioteca pessoal', INDEX, bodyclass='home'),
   'privacidade.html': page('Política de Privacidade · Folheia', PRIVACIDADE),
   'termos.html': page('Termos de Uso · Folheia', TERMOS),
   'excluir-conta.html': page('Excluir conta · Folheia', EXCLUIR),
