@@ -36,7 +36,7 @@ def page(title, body, bodyclass='', desc='Folheia: leia seus PDFs e EPUBs, acomp
 
 # Links de download: troque None pelo link quando cada versão estiver na loja.
 LINKS = {
-  'windows': None,   # ex.: 'https://apps.microsoft.com/detail/XXXXXXXX'
+  'windows': 'https://apps.microsoft.com/detail/9NP921K9VWKJ',
   'android': None,   # ex.: 'https://play.google.com/store/apps/details?id=...'
   'ios': None,       # ex.: 'https://apps.apple.com/br/app/...'
 }
