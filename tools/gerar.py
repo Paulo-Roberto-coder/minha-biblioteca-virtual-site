@@ -265,7 +265,8 @@ PRIVACIDADE = f'''<article class="doc">
   <li><strong>Supabase</strong>: banco de dados, login e armazenamento das fotos de perfil e miniaturas de capa.</li>
   <li><strong>Resend</strong>: envio dos e-mails do app.</li>
   <li><strong>Mercado Pago</strong>: processamento dos pagamentos do Premium.</li>
-  <li><strong>Microsoft Store e Google Play</strong>: distribuição do app (e, no Android, cobrança e anúncios do plano grátis, quando disponíveis).</li>
+  <li><strong>Microsoft Store e Google Play</strong>: distribuição do app (e, no Android, a cobrança da assinatura, quando disponível).</li>
+  <li><strong>Google Books</strong>: quando você abre a apresentação de um livro, o app envia só o <strong>título e o autor</strong> para buscar uma sinopse curta. Nenhum dado seu ou do arquivo vai junto, e a sinopse fica guardada no seu aparelho.</li>
   <li><strong>GitHub Pages</strong>: hospedagem deste site.</li>
 </ul>
 <p>Alguns desses serviços podem armazenar dados fora do Brasil, sempre com proteções compatíveis com a LGPD.</p>
