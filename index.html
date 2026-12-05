@@ -33,6 +33,7 @@
 
 <section class="story" id="topo">
   <div class="stage" data-scene="0">
+    <div class="scroll-hint" aria-hidden="true"><span class="sh-txt sh-touch">Deslize para cima para continuar</span><span class="sh-txt sh-mouse">Role para continuar vendo</span><span class="sh-arrow"></span></div>
     <div class="copy">
       <div class="scene-text" data-i="0">
         <span class="eyebrow">Folheia · sua biblioteca pessoal</span>
@@ -198,6 +199,7 @@
       imgs.forEach(function (im) { var on = (' ' + im.dataset.s + ' ').indexOf(' ' + i + ' ') > -1; if (on && im.dataset.m && !mob) on = false; if (on && im.dataset.pc && mob) on = false; im.classList.toggle('on', on); });
       stage.classList.toggle('both', i === 1 || i === 4 || i === 5 || (i === 6 && !mob)); num.textContent = '0' + (i + 1); document.body.classList.toggle('noite', i === 3); }
     document.body.classList.toggle('na-historia', r.bottom > 70);
+    stage.classList.toggle('hint-off', i === N - 1 || r.bottom < innerHeight * 1.05);
   }
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
 

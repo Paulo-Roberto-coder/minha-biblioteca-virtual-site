@@ -243,3 +243,12 @@ footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
 
 .mini-title.mini-hello { font-family: "Lora", Georgia, serif; font-size: 2rem; font-weight: 400; letter-spacing: 0; }
 .plan-lead { margin: 0 0 10px; color: var(--muted); font-size: .92rem; }
+/* aviso "deslize para continuar" na apresentação */
+.scroll-hint { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); z-index: 30; display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 18px; border-radius: 999px; background: rgba(20, 16, 12, .72); color: #f6eedc; font-size: .82rem; letter-spacing: .02em; white-space: nowrap; transform: translateX(-50%); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 10px 30px -12px rgba(0,0,0,.6); transition: opacity .35s ease, transform .35s ease; pointer-events: none; animation: shIn .6s ease .8s both; }
+.stage.hint-off .scroll-hint { opacity: 0; transform: translate(-50%, 12px); }
+.sh-arrow { width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); animation: shBounce 1.4s ease-in-out infinite; margin-top: -4px; }
+.sh-touch { display: none; }
+@media (hover: none) { .sh-touch { display: inline; } .sh-mouse { display: none; } }
+@keyframes shBounce { 50% { transform: rotate(45deg) translate(3px, 3px); } }
+@keyframes shIn { from { opacity: 0; transform: translate(-50%, 12px); } }
+@media (prefers-reduced-motion: reduce) { .sh-arrow { animation: none; } }
