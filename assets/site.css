@@ -242,3 +242,4 @@ footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
 .screen > img { pointer-events: none; }
 
 .mini-title.mini-hello { font-family: "Lora", Georgia, serif; font-size: 2rem; font-weight: 400; letter-spacing: 0; }
+.plan-lead { margin: 0 0 10px; color: var(--muted); font-size: .92rem; }
