@@ -1,3 +1,4 @@
+import re, json
 # Gera as páginas do site do Folheia (cabeçalho e rodapé iguais em todas).
 # Uso: python3 tools/gerar.py
 import pathlib
@@ -5,7 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTATO = 'dusttyeeapps@gmail.com'
 ATUALIZADO = '5 de dezembro de 2026'
 
-def page(title, body, bodyclass='', desc='Folheia: leia seus PDFs e EPUBs, acompanhe o progresso e as horas de leitura, destaque trechos e converse com outros leitores.', scripts=''):
+def page(title, body, bodyclass='', desc='Folheia: app grátis para ler seus PDFs e EPUBs numa estante bonita, com sinopse, página que vira como papel, progresso, destaques, sincronização entre PC e celular e uma comunidade de leitores.', scripts=''):
     return f'''<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -13,7 +14,9 @@ def page(title, body, bodyclass='', desc='Folheia: leia seus PDFs e EPUBs, acomp
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="icon" href="/assets/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/icone-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icone-192.png">
 <link rel="apple-touch-icon" href="/assets/icone-180.png">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -408,19 +411,32 @@ pages = {
 }
 # Para o Google: endereço oficial de cada página, prévia ao compartilhar e páginas que não devem aparecer na busca.
 BASE = 'https://folheiaapp.com.br'
+import datetime
+HOJE = datetime.date.today().isoformat()
 PUBLICAS = ['index.html', 'privacidade.html', 'termos.html', 'excluir-conta.html']
 for name, html in pages.items():
     url = BASE + ('/' if name == 'index.html' else '/' + name)
     extra = (f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="website">\n'
              f'<meta property="og:site_name" content="Folheia">\n<meta property="og:url" content="{url}">\n'
-             f'<meta property="og:image" content="{BASE}/assets/telas/pc-estante.webp">\n')
+             f'<meta property="og:image" content="{BASE}/assets/og.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+             f'<meta property="og:locale" content="pt_BR">\n<meta name="twitter:card" content="summary_large_image">\n')
+    t = re.search(r'<title>(.*?)</title>', html).group(1); d = re.search(r'<meta name="description" content="(.*?)">', html).group(1)
+    extra += f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n'
+    if name == 'index.html':
+        extra += ('<script type="application/ld+json">' + json.dumps([
+            {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Folheia', 'alternateName': 'Folheia App', 'url': BASE + '/'},
+            {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Folheia', 'url': BASE + '/', 'logo': BASE + '/assets/icone-512.png'},
+            {'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'Folheia', 'applicationCategory': 'BookApplication',
+             'operatingSystem': 'Windows, Android', 'url': BASE + '/', 'image': BASE + '/assets/og.jpg',
+             'downloadUrl': 'https://apps.microsoft.com/detail/9NP921K9VWKJ',
+             'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'BRL'}}], ensure_ascii=False) + '</script>\n')
     if name not in PUBLICAS:
         extra = '<meta name="robots" content="noindex">\n'
     html = html.replace('<link rel="icon"', extra + '<link rel="icon"', 1)
     (ROOT / name).write_text(html, encoding='utf-8')
 (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + ''.join(f'  <url><loc>{BASE}{"/" if n == "index.html" else "/" + n}</loc></url>\n' for n in PUBLICAS) + '</urlset>\n')
+    + ''.join(f'  <url><loc>{BASE}{"/" if n == "index.html" else "/" + n}</loc><lastmod>{HOJE}</lastmod></url>\n' for n in PUBLICAS) + '</urlset>\n')
 (ROOT / 'CNAME').write_text('folheiaapp.com.br\n')
 (ROOT / '.nojekyll').write_text('')
 print('ok', ', '.join(pages))
