@@ -126,7 +126,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
 .noite .bg::after { background: radial-gradient(120% 90% at 70% 40%, rgba(40,60,120,.18), rgba(4,6,16,.78) 70%); }
 .noite .bg .lamp { opacity: 1; }
 
-.story { position: relative; height: 400vh; color: #f4ebe0; }
+.story { position: relative; height: 470vh; color: #f4ebe0; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: minmax(300px, 0.85fr) 1.25fr; align-items: center; gap: 3vw; padding: 90px clamp(20px, 5vw, 80px) 50px; overflow: hidden; }
 .copy { position: relative; min-height: 360px; }
 .scene-text { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease), transform .9s var(--ease); pointer-events: none; }
@@ -165,7 +165,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
 
 /* celular: o celular é o aparelho principal */
 @media (max-width: 820px) {
-  .story { height: 380vh; }
+  .story { height: 450vh; }
   .stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; gap: 8px; padding-top: 78px; }
   .copy { min-height: 230px; }
   .scene-text { justify-content: flex-start; }
@@ -177,8 +177,8 @@ footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
   .phone { position: relative; right: auto; bottom: auto; width: min(56vw, 250px, calc((100svh - 400px) * .46)); opacity: 1; transform: none; }
   .stage.both .laptop { opacity: 1; transform: none; }
   .stage.both .phone { transform: translateX(22%) rotate(3deg); }
-  .stage.both[data-scene="4"] .laptop { opacity: 0; }
-  .stage.both[data-scene="4"] .phone { transform: none; }
+  .stage.both[data-scene="1"] .laptop, .stage.both[data-scene="4"] .laptop, .stage.both[data-scene="5"] .laptop { opacity: 0; }
+  .stage.both[data-scene="1"] .phone, .stage.both[data-scene="4"] .phone, .stage.both[data-scene="5"] .phone { transform: none; }
   .dots { bottom: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -189,7 +189,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
 .phone .screen > img { top: 24px; height: calc(100% - 24px); }
 .stage[data-scene="2"] .phone .screen { background: #111; transition: background .8s; }
 @media (max-width: 820px) { .scene-text .btn.ghost { display: none; } }
-.stage[data-scene="4"] .scene-text[data-i="4"], .stage[data-scene="5"] .scene-text[data-i="5"] { opacity: 1; transform: none; pointer-events: auto; }
+.stage[data-scene="4"] .scene-text[data-i="4"], .stage[data-scene="5"] .scene-text[data-i="5"], .stage[data-scene="6"] .scene-text[data-i="6"] { opacity: 1; transform: none; pointer-events: auto; }
 
 /* ---- estante viva dentro do notebook (igual à do app) ---- */
 .mini-app { position: absolute; inset: 0; overflow: hidden; background: #fbfaf8; opacity: 0; pointer-events: none; transition: opacity .8s var(--ease); }
@@ -240,3 +240,5 @@ footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
 .mini-app .book-spine span { max-height: 100%; overflow: hidden; writing-mode: vertical-rl; transform: rotate(180deg); font-size: .6rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
 .mini-app .spine-pct { position: absolute; left: 0; right: 0; bottom: 9px; font-size: .5rem; font-style: normal; font-weight: 700; text-align: center; }
 .screen > img { pointer-events: none; }
+
+.mini-title.mini-hello { font-family: "Lora", Georgia, serif; font-size: 2rem; font-weight: 400; letter-spacing: 0; }
