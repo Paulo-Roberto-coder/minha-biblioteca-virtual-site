@@ -168,12 +168,12 @@ INDEX = f'''<div class="bg" aria-hidden="true"><img src="/assets/estante-fundo.s
   <div class="plans">
     <div class="plan">
       <h3>Grátis para todos</h3><p class="price">R$ 0</p>
-      <ul><li>Livros ilimitados</li><li>Leitura completa, destaques e modo escuro</li><li>Sinopses, progresso e estatísticas</li><li>Comunidade de leitores</li></ul>
+      <ul><li>Livros ilimitados</li><li>Leitura completa, destaques e modo escuro</li><li>Sinopses, progresso e estatísticas</li><li>Comunidade de leitores</li><li>Alguns anúncios, nunca durante a leitura</li></ul>
     </div>
     <div class="plan featured">
       <h3>Apoie o Folheia</h3><p class="price">R$ 4,99<small>/mês</small></p>
       <p class="plan-lead">Gosta do app? Ajude a mantê-lo vivo. De presente:</p>
-      <ul><li>PC e celular sincronizados</li><li>Backup na nuvem do seu progresso</li></ul>
+      <ul><li>PC e celular sincronizados</li><li>Backup na nuvem do seu progresso</li><li>Sem anúncios</li></ul>
     </div>
   </div>
 </section>
@@ -192,7 +192,7 @@ INDEX = f'''<div class="bg" aria-hidden="true"><img src="/assets/estante-fundo.s
   <details><summary>Preciso criar conta?</summary><p>Não para ler. A conta é necessária para sincronizar entre aparelhos e para participar da comunidade.</p></details>
   <details><summary>Funciona sem internet?</summary><p>Sim. A leitura funciona totalmente offline. A sincronização acontece quando você volta a ficar online.</p></details>
   <details><summary>Quais formatos o Folheia abre?</summary><p>PDF, EPUB e livros escaneados (PDF com imagens das páginas).</p></details>
-  <details><summary>O Folheia é pago?</summary><p>Não. Todo o app é grátis e sem limite de livros. Quem quiser pode apoiar o projeto com R$ 4,99/mês e ganha de presente a sincronização entre PC e celular e o backup na nuvem.</p></details>
+  <details><summary>O Folheia é pago?</summary><p>Não. Todo o app é grátis e sem limite de livros. A versão grátis pode mostrar alguns anúncios, nunca durante a leitura. Quem quiser pode apoiar o projeto com R$ 4,99/mês e ganha de presente a sincronização entre PC e celular, o backup na nuvem e o app sem anúncios.</p></details>
   <details><summary>Como cancelo meu apoio?</summary><p>Quando quiser, sem multa, pelo app ou pela sua conta do Mercado Pago. A sincronização continua até o fim do período já pago.</p></details>
 </section>
 </div>
@@ -334,8 +334,8 @@ TERMOS = f'''<article class="doc">
 
 <h2>5. App grátis e "Apoie o Folheia"</h2>
 <ul>
-  <li><strong>Grátis:</strong> todo o app, sem limite de livros: leitura completa, destaques, modo escuro, estatísticas e comunidade.</li>
-  <li><strong>Apoie o Folheia (R$ 4,99/mês):</strong> um apoio voluntário ao projeto. Como agradecimento, quem apoia ganha a sincronização entre aparelhos e o backup na nuvem do progresso, horas e destaques.</li>
+  <li><strong>Grátis:</strong> todo o app, sem limite de livros: leitura completa, destaques, modo escuro, estatísticas e comunidade. Pode exibir anúncios fora da tela de leitura.</li>
+  <li><strong>Apoie o Folheia (R$ 4,99/mês):</strong> um apoio voluntário ao projeto. Como agradecimento, quem apoia ganha a sincronização entre aparelhos, o backup na nuvem do progresso, horas e destaques e o app sem anúncios.</li>
   <li>O apoio renova automaticamente todo mês até ser cancelado. Você pode cancelar quando quiser; a sincronização continua até o fim do período pago.</li>
   <li>Se o apoio acabar, nada é apagado: seus livros continuam no aparelho e a leitura continua funcionando.</li>
   <li>Pedidos de reembolso seguem o Código de Defesa do Consumidor, incluindo o direito de arrependimento em até 7 dias da contratação.</li>
@@ -363,7 +363,7 @@ CONFIRMADO = '''<section class="panel">
 
 ASSINATURA = '''<section class="panel">
   <div class="icon">🎉</div><h1>Pagamento enviado!</h1>
-  <p>Obrigado por <strong>apoiar o Folheia</strong> 💚. Volte ao app: em instantes ele libera a sincronização e o backup na nuvem.</p>
+  <p>Obrigado por <strong>apoiar o Folheia</strong> 💚. Volte ao app: em instantes ele libera a sincronização, o backup na nuvem e tira os anúncios.</p>
   <p class="muted">Se a sincronização ainda não aparecer, toque em <strong>Já paguei</strong> na tela "Apoie o Folheia". Você pode cancelar quando quiser, pelo app ou pela sua conta do Mercado Pago.</p>
 </section>'''
 
