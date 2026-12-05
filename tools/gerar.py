@@ -3,6 +3,9 @@ import re, json
 # Uso: python3 tools/gerar.py
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+import hashlib
+# versão do CSS no endereço: o navegador baixa o novo sempre que ele muda (nada de página nova com estilo velho)
+CSS_V = hashlib.md5((ROOT / 'assets' / 'site.css').read_bytes()).hexdigest()[:8]
 CONTATO = 'dusttyeeapps@gmail.com'
 ATUALIZADO = '5 de dezembro de 2026'
 
@@ -18,7 +21,7 @@ def page(title, body, bodyclass='', desc='Folheia: app grátis para ler seus PDF
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/icone-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icone-192.png">
 <link rel="apple-touch-icon" href="/assets/icone-180.png">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={CSS_V}">
 </head>
 <body class="{bodyclass}">
 <header class="top">
