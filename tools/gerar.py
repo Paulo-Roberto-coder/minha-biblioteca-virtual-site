@@ -171,7 +171,7 @@ INDEX = f'''<div class="bg" aria-hidden="true"><img src="/assets/estante-fundo.s
       <ul><li>Livros ilimitados</li><li>Leitor completo, destaques e modo escuro</li><li>Sinopses, progresso e estatísticas</li><li>Comunidade e chat</li><li>Sincronização PC e celular e backup na nuvem</li><li>Alguns anúncios, nunca durante a leitura</li></ul>
     </div>
     <div class="plan featured">
-      <h3>Apoie o Folheia</h3><p class="price">R$ 4,99<small>/mês</small></p>
+      <h3>Apoie o Folheia</h3><p class="price">R$ 2,11<small>/mês</small></p>
       <p class="plan-lead">Tudo do grátis, trocando os anúncios pelo seu apoio.</p>
       <ul><li>Sem anúncios</li><li>Ajuda o app a crescer e a continuar grátis</li></ul>
     </div>
@@ -192,7 +192,7 @@ INDEX = f'''<div class="bg" aria-hidden="true"><img src="/assets/estante-fundo.s
   <details><summary>Preciso criar conta?</summary><p>Não para ler. A conta é necessária para sincronizar entre aparelhos e para participar da comunidade.</p></details>
   <details><summary>Funciona sem internet?</summary><p>Sim. A leitura funciona totalmente offline. A sincronização acontece quando você volta a ficar online.</p></details>
   <details><summary>Quais formatos o Folheia abre?</summary><p>PDF, EPUB e livros escaneados (PDF com imagens das páginas).</p></details>
-  <details><summary>O Folheia é pago?</summary><p>Não. Todo o app é grátis e sem limite de livros. Tudo é grátis, inclusive a sincronização entre PC e celular e o backup na nuvem. O app se mantém com alguns anúncios, nunca durante a leitura. Quem preferir pode trocar os anúncios pelo apoio: R$ 4,99/mês e o Folheia fica sem anúncios.</p></details>
+  <details><summary>O Folheia é pago?</summary><p>Não. Todo o app é grátis e sem limite de livros. Tudo é grátis, inclusive a sincronização entre PC e celular e o backup na nuvem. O app se mantém com alguns anúncios, nunca durante a leitura. Quem preferir pode trocar os anúncios pelo apoio: R$ 2,11/mês e o Folheia fica sem anúncios.</p></details>
   <details><summary>Como cancelo meu apoio?</summary><p>Quando quiser, sem multa, pelo app ou pela sua conta do Mercado Pago. O app fica sem anúncios até o fim do período já pago.</p></details>
 </section>
 </div>
@@ -335,7 +335,7 @@ TERMOS = f'''<article class="doc">
 <h2>5. App grátis e "Apoie o Folheia"</h2>
 <ul>
   <li><strong>Grátis:</strong> todo o app, sem limite de livros: leitura completa, destaques, modo escuro, estatísticas, comunidade, sincronização entre aparelhos e backup na nuvem. Pode exibir anúncios fora da tela de leitura.</li>
-  <li><strong>Apoie o Folheia (R$ 4,99/mês):</strong> um apoio voluntário ao projeto. A única diferença é que, para quem apoia, o app não exibe anúncios.</li>
+  <li><strong>Apoie o Folheia (R$ 2,11/mês):</strong> um apoio voluntário ao projeto. A única diferença é que, para quem apoia, o app não exibe anúncios.</li>
   <li>O apoio renova automaticamente todo mês até ser cancelado. Você pode cancelar quando quiser; o app fica sem anúncios até o fim do período pago.</li>
   <li>Se o apoio acabar, nada é apagado: seus livros continuam no aparelho e a leitura continua funcionando.</li>
   <li>Pedidos de reembolso seguem o Código de Defesa do Consumidor, incluindo o direito de arrependimento em até 7 dias da contratação.</li>
