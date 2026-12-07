@@ -262,6 +262,7 @@ PRIVACIDADE = f'''<article class="doc">
   <li><strong>Status online:</strong> o horário da última vez que o app esteve aberto, para mostrar aos seus amigos se você está online. Você pode ficar invisível.</li>
   <li><strong>Apoio mensal:</strong> se você apoiar o Folheia, guardamos se o apoio está ativo e até quando. Os dados do cartão ou do Pix são tratados diretamente pelo meio de pagamento, não por nós.</li>
   <li><strong>Denúncias:</strong> o motivo e o conteúdo denunciado, para analisarmos. Quando uma mensagem do chat é denunciada, guardamos uma cópia dela junto com a denúncia, mesmo que depois ela seja apagada.</li>
+  <li><strong>Moderação:</strong> conteúdos denunciados passam por uma análise automática. O que claramente quebra as regras pode ser escondido na hora e, em casos graves, a conta na comunidade pode ser suspensa por alguns dias. Você recebe um aviso no app e pode contestar; uma pessoa revisa os casos duvidosos e as contestações.</li>
 </ul>
 
 <h2>3. Para que usamos</h2>
@@ -284,6 +285,7 @@ PRIVACIDADE = f'''<article class="doc">
 <ul>
   <li><strong>Supabase</strong>: banco de dados, login e armazenamento das fotos de perfil, miniaturas de capa e anexos do chat.</li>
   <li><strong>Resend</strong>: envio dos e-mails do app.</li>
+  <li><strong>OpenAI</strong>: quando um conteúdo é <strong>denunciado</strong>, só esse conteúdo (texto e, se houver, a imagem) é enviado para uma análise automática de moderação, que ajuda a decidir se ele quebra as regras. Nada mais da sua conta vai junto, e o resultado fica registrado na denúncia.</li>
   <li><strong>Mercado Pago</strong>: processamento dos pagamentos do apoio mensal ("Apoie o Folheia").</li>
   <li><strong>Microsoft Store e Google Play</strong>: distribuição do app (e, no Android, a cobrança da assinatura, quando disponível).</li>
   <li><strong>Google Books, Open Library e Wikipédia</strong>: quando você abre a apresentação de um livro, o app envia só o <strong>título e o autor</strong> para buscar uma sinopse curta. Nenhum dado seu ou do arquivo vai junto, e a sinopse fica guardada no seu aparelho.</li>
