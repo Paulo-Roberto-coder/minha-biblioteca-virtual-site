@@ -7,7 +7,7 @@ import hashlib
 # versão do CSS no endereço: o navegador baixa o novo sempre que ele muda (nada de página nova com estilo velho)
 CSS_V = hashlib.md5((ROOT / 'assets' / 'site.css').read_bytes()).hexdigest()[:8]
 CONTATO = 'dusttyeeapps@gmail.com'
-ATUALIZADO = '5 de dezembro de 2026'
+ATUALIZADO = '7 de dezembro de 2026'
 
 def page(title, body, bodyclass='', desc='Folheia: app grátis para ler seus PDFs e EPUBs numa estante bonita, com sinopse, página que vira como papel, progresso, destaques, sincronização entre PC e celular e uma comunidade de leitores.', scripts=''):
     return f'''<!doctype html>
@@ -251,16 +251,17 @@ PRIVACIDADE = f'''<article class="doc">
 <p>Esta política explica quais dados o <strong>Folheia</strong> (o "app") usa, por que usa e quais são os seus direitos, de acordo com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018). Para falar conosco sobre seus dados, escreva para <a href="mailto:{CONTATO}">{CONTATO}</a>.</p>
 
 <h2>1. O que fica só no seu aparelho</h2>
-<p>Os <strong>arquivos dos seus livros</strong> (PDF, EPUB, imagens) e as capas ficam guardados apenas no seu computador ou celular. Eles <strong>nunca</strong> são enviados aos nossos servidores. Usar o app sem conta também funciona: nesse caso, nada sai do seu aparelho.</p>
+<p>Os <strong>arquivos dos seus livros</strong> (PDF, EPUB, imagens) e as capas ficam guardados apenas no seu computador ou celular. Eles <strong>nunca</strong> são enviados aos nossos servidores. Usar o app sem conta também funciona: nesse caso, nada sai do seu aparelho. Os <strong>widgets</strong> da tela inicial do Android (livro atual, sequência, estante e trecho do dia) também usam só dados guardados no próprio celular.</p>
 
 <h2>2. Dados que guardamos quando você cria uma conta</h2>
 <ul>
   <li><strong>Conta:</strong> e-mail, nome de usuário e senha (a senha é guardada de forma criptografada pelo nosso provedor de autenticação; nem nós conseguimos vê-la).</li>
   <li><strong>Sincronização (com conta):</strong> título e autor dos livros, página e porcentagem lida, tempo de leitura por dia e os trechos que você destacou, para que fiquem iguais no PC e no celular.</li>
   <li><strong>Comunidade (só se você ativar o perfil de leitor):</strong> nome no perfil, bio, avatar ou foto, quem você segue, suas publicações (o que está lendo, impressões, resumos, análises, trechos, recomendações), curtidas, comentários, mensagens diretas e uma miniatura da capa dos livros que você publica.</li>
+  <li><strong>Anexos do chat:</strong> fotos, vídeos e arquivos (até 15 MB cada) que você envia numa conversa. Eles ficam guardados de forma privada e só quem conversa consegue abrir.</li>
   <li><strong>Status online:</strong> o horário da última vez que o app esteve aberto, para mostrar aos seus amigos se você está online. Você pode ficar invisível.</li>
   <li><strong>Apoio mensal:</strong> se você apoiar o Folheia, guardamos se o apoio está ativo e até quando. Os dados do cartão ou do Pix são tratados diretamente pelo meio de pagamento, não por nós.</li>
-  <li><strong>Denúncias:</strong> o motivo e o conteúdo denunciado, para analisarmos.</li>
+  <li><strong>Denúncias:</strong> o motivo e o conteúdo denunciado, para analisarmos. Quando uma mensagem do chat é denunciada, guardamos uma cópia dela junto com a denúncia, mesmo que depois ela seja apagada.</li>
 </ul>
 
 <h2>3. Para que usamos</h2>
@@ -281,7 +282,7 @@ PRIVACIDADE = f'''<article class="doc">
 
 <h2>5. Empresas que nos ajudam (operadores)</h2>
 <ul>
-  <li><strong>Supabase</strong>: banco de dados, login e armazenamento das fotos de perfil e miniaturas de capa.</li>
+  <li><strong>Supabase</strong>: banco de dados, login e armazenamento das fotos de perfil, miniaturas de capa e anexos do chat.</li>
   <li><strong>Resend</strong>: envio dos e-mails do app.</li>
   <li><strong>Mercado Pago</strong>: processamento dos pagamentos do apoio mensal ("Apoie o Folheia").</li>
   <li><strong>Microsoft Store e Google Play</strong>: distribuição do app (e, no Android, a cobrança da assinatura, quando disponível).</li>
@@ -291,7 +292,7 @@ PRIVACIDADE = f'''<article class="doc">
 <p>Alguns desses serviços podem armazenar dados fora do Brasil, sempre com proteções compatíveis com a LGPD.</p>
 
 <h2>6. Por quanto tempo guardamos</h2>
-<p>Enquanto sua conta existir. Ao excluir a conta, apagamos seus dados da nuvem na hora. Cópias de segurança do banco podem manter dados por até alguns dias até serem substituídas.</p>
+<p>Os <strong>anexos do chat</strong> (fotos, vídeos e arquivos) são apagados automaticamente <strong>30 dias</strong> depois do envio; a mensagem continua na conversa, só o arquivo some. O resto fica enquanto sua conta existir. Ao excluir a conta, apagamos seus dados da nuvem na hora. Cópias de segurança do banco podem manter dados por até alguns dias até serem substituídas.</p>
 
 <h2>7. Seus direitos</h2>
 <p>Você pode pedir a qualquer momento: confirmação e acesso aos seus dados, correção, exclusão, portabilidade, informação sobre com quem compartilhamos e revogação de consentimentos. Muita coisa você mesmo faz no app (editar perfil, apagar publicações, excluir a conta). Para o resto, escreva para <a href="mailto:{CONTATO}">{CONTATO}</a>.</p>
