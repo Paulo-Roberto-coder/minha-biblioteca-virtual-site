@@ -285,7 +285,7 @@ PRIVACIDADE = f'''<article class="doc">
 <ul>
   <li><strong>Supabase</strong>: banco de dados, login e armazenamento das fotos de perfil, miniaturas de capa e anexos do chat.</li>
   <li><strong>Resend</strong>: envio dos e-mails do app.</li>
-  <li><strong>OpenAI</strong>: quando um conteúdo é <strong>denunciado</strong>, só esse conteúdo (texto e, se houver, a imagem) é enviado para uma análise automática de moderação, que ajuda a decidir se ele quebra as regras. Nada mais da sua conta vai junto, e o resultado fica registrado na denúncia.</li>
+  <li><strong>OpenAI</strong>: quando um conteúdo é <strong>denunciado</strong>, só esse conteúdo (texto e, se houver, a imagem) é enviado para uma análise automática de moderação, que ajuda a decidir se ele quebra as regras. Nada mais da sua conta vai junto, e o resultado fica registrado na denúncia. Também quando o app não acha a sinopse de um livro, só o <strong>título e o autor</strong> são enviados para uma IA pesquisar na web; a sinopse encontrada fica guardada para os próximos leitores do mesmo livro.</li>
   <li><strong>Mercado Pago</strong>: processamento dos pagamentos do apoio mensal ("Apoie o Folheia").</li>
   <li><strong>Microsoft Store e Google Play</strong>: distribuição do app (e, no Android, a cobrança da assinatura, quando disponível).</li>
   <li><strong>Google Books, Open Library e Wikipédia</strong>: quando você abre a apresentação de um livro, o app envia só o <strong>título e o autor</strong> para buscar uma sinopse curta. Nenhum dado seu ou do arquivo vai junto, e a sinopse fica guardada no seu aparelho.</li>
